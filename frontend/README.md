@@ -202,3 +202,12 @@ original messages. Capsule illumination follows the real message-stream run stat
 node and persistence status remain visible in the existing agent activity panel.
 The orbs are decorative containers for stored labels, not AI-generated illustrations
 or confidence scores.
+
+## Idea discovery carousel (third redesign stage)
+
+The Ideas view now shows a cinematic carousel above the existing detailed workspace.
+Cards use the persisted idea title, description, image-fragment labels and foundation
+status. Browsing with arrow buttons or cards changes only the viewed version; the saved
+blueprint selection remains distinct and marked. Version ancestry, source evidence,
+comparison and explicit selection stay available in the detailed area below. The
+ornament inside each card is decorative, not an AI-generated illustration of that idea.

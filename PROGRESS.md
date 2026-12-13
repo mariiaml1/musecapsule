@@ -222,3 +222,12 @@ in the original discoveries panel, which retains all hypotheses, history and mes
 The composer, optional idea generation and real SSE activity remain unchanged.
 Frontend build, 30 Node tests, 38 UI tests and lint passed. A final live screenshot and
 small-window visual comparison for this new stage remain outstanding.
+
+## Cinematic UI redesign — ideas checkpoint (2026-12-13)
+
+Idea Discovery now presents saved product ideas in a navigable scenic glass carousel
+with a central decorative capsule. Cards expose actual titles, descriptions, source-image
+labels and foundation state. Browsing stays separate from saved selection, with version
+history and provenance below. Frontend build, 30 Node tests, 40 UI tests and lint passed.
+Card ornaments are abstract; arbitrary user-specific generated illustrations are not
+implemented. The page still requires a live browser screenshot and visual comparison.
