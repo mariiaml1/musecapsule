@@ -211,3 +211,13 @@ status. Browsing with arrow buttons or cards changes only the viewed version; th
 blueprint selection remains distinct and marked. Version ancestry, source evidence,
 comparison and explicit selection stay available in the detailed area below. The
 ornament inside each card is decorative, not an AI-generated illustration of that idea.
+
+## Blueprint materialization (fourth redesign stage)
+
+The Blueprint view places the reusable capsule beside a golden glass workspace over
+separate atmospheric artwork. The saved idea, brief, MVP scope, suggested architecture,
+acceptance criteria, source images and hypothesis provenance remain actual session data.
+Supporting material and exact RAG citations stay in the context column. Decorative
+connections are visual motifs, not workflow progress or external validation. A missing
+or inactive hypothesis still blocks new blueprint generation while saved briefs remain
+readable. Long-form sections stack in smaller windows.

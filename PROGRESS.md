@@ -231,3 +231,11 @@ labels and foundation state. Browsing stays separate from saved selection, with 
 history and provenance below. Frontend build, 30 Node tests, 40 UI tests and lint passed.
 Card ornaments are abstract; arbitrary user-specific generated illustrations are not
 implemented. The page still requires a live browser screenshot and visual comparison.
+
+## Cinematic UI redesign — blueprint checkpoint (2026-12-13)
+
+Blueprint Materialization now presents the capsule and real selected idea in a
+gold-lit glass engineering workspace over independent fantasy artwork. Existing brief
+sections, RAG citations, provenance, historical blueprints and blocked-foundation
+behavior remain intact. Frontend build, 30 Node tests, 40 UI tests and lint passed.
+A live screenshot and visual comparison against the fourth reference are outstanding.

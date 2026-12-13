@@ -1,6 +1,7 @@
 import type { Session } from "./types";
 import { IdeaOrigin } from "./IdeaOrigin";
 import { ReferenceForm } from "./ReferenceForm";
+import { MuseCapsule } from "./components/cinematic/CinematicScene";
 import "./BlueprintView.css";
 
 export function BlueprintView({
@@ -30,6 +31,11 @@ export function BlueprintView({
   const references = brief?.references ?? [];
   return (
     <section className="blueprint-workspace" aria-label="Blueprint workspace">
+      <div className="bp-materialization" role="region" aria-label="From imagination to engineering">
+        <div className="bp-capsule-stage" aria-hidden="true">
+          <MuseCapsule />
+        </div>
+        <div className="bp-connection" aria-hidden="true" />
       <header className="bp-hero">
         <div>
           <span className="eyebrow">FROM IDEA TO IMPLEMENTATION</span>
@@ -65,6 +71,7 @@ export function BlueprintView({
           )}
         </div>
       </header>
+      </div>
       {foundationBlocked && (
         <div
           className="bp-warning"

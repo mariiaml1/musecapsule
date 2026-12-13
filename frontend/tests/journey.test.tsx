@@ -397,6 +397,13 @@ describe("creative journey", () => {
       ],
     });
     expect(screen.getByText("Saved blueprint")).toBeTruthy();
+    const materialization = screen.getByRole("region", {
+      name: "From imagination to engineering",
+    });
+    expect(within(materialization).getByText("Saved blueprint")).toBeTruthy();
+    expect(within(materialization).getByRole("button", {
+      name: "Generate another blueprint",
+    })).toBeTruthy();
     expect(
       screen.getByText(
         "Meaning proposed by AI — not yet confirmed by the user.",
