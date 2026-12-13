@@ -213,3 +213,12 @@ Existing Imagination, Ideas and Blueprint screens are unchanged at this checkpoi
 Further stages still need their own artwork, state-driven visuals, browser comparisons and
 accessibility review. The first desktop browser render was inspected; compact viewport and
 the final post-adjustment browser render have not yet been confirmed.
+
+## Cinematic UI redesign — exploration checkpoint (2026-12-13)
+
+The Imagination view displays up to four persisted image fragments in a capsule-centered
+constellation over separate fantasy artwork. Selecting a symbol focuses its exact source
+in the original discoveries panel, which retains all hypotheses, history and messages.
+The composer, optional idea generation and real SSE activity remain unchanged.
+Frontend build, 30 Node tests, 38 UI tests and lint passed. A final live screenshot and
+small-window visual comparison for this new stage remain outstanding.

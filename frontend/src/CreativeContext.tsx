@@ -37,9 +37,9 @@ function MeaningCard({ hypothesis, session }: { hypothesis: Hypothesis; session:
 }
 
 /** Present saved discoveries as image choices and expandable meaning proposals. */
-export function CreativeContext({ session, onClose }: { session: Session; onClose: () => void }) {
+export function CreativeContext({ session, onClose, selectedImageId: externalImageId, onSelectImage }: { session: Session; onClose: () => void; selectedImageId?: string | null; onSelectImage?: (id: string) => void }) {
   const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
-  const selectedImage = session.images.find((image) => image.id === selectedImageId) ?? session.images[0];
+  const selectedImage = session.images.find((image) => image.id === (externalImageId ?? selectedImageId)) ?? session.images[0];
   const active = session.hypotheses.filter((h) => h.status === "proposed" || h.status === "supported");
   const inactive = session.hypotheses.filter((h) => h.status === "unsupported" || h.status === "superseded");
   const history = session.hypothesis_history ?? [];
@@ -58,14 +58,14 @@ export function CreativeContext({ session, onClose }: { session: Session; onClos
           {session.images.map((image, index) => (
             <button className="context-image-card" key={image.id}
               aria-pressed={image.id === selectedImage?.id}
-              onClick={() => setSelectedImageId(image.id)}>
+              onClick={() => { setSelectedImageId(image.id); onSelectImage?.(image.id); }}>
               <span className="image-mark" aria-hidden="true">✦</span>
               <span className="image-index">IMAGE {String(index + 1).padStart(2, "0")}</span>
               <strong>{image.label}</strong>
             </button>
           ))}
         </div>
-        {selectedImage && <div className="selected-image-source" aria-label={`Sources for ${selectedImage.label}`}>
+        {selectedImage && <div className="selected-image-source" role="region" aria-label={`Sources for ${selectedImage.label}`}>
           <SourceQuotes evidence={selectedImage.evidence} session={session} />
         </div>}
       </section>

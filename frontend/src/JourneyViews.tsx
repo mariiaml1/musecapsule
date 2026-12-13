@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CreativeContext } from "./CreativeContext";
+import { MetaphorConstellation } from "./MetaphorConstellation";
 import type { AgentRunStatus } from "./agent-events";
 import "./ImaginationView.css";
 import type { Session } from "./types";
@@ -145,6 +146,7 @@ export function ImaginationView({
   const contextButtonRef = useRef<HTMLButtonElement>(null);
   const compactContext = useSyncExternalStore(subscribeToContextWidth, isCompactContext, () => true);
   const [contextOpen, setContextOpen] = useState(true);
+  const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<"context" | "history" | null>(null);
   useEffect(() => {
     const modalNeeded = drawer === "history" || (drawer === "context" && compactContext);
@@ -165,7 +167,8 @@ export function ImaginationView({
 
 
   return (
-    <div className={`focused-imagination ${contextOpen && !compactContext ? "with-context" : ""}`}>
+    <div className={`focused-imagination cinematic-exploration ${contextOpen && !compactContext ? "with-context" : ""}`}>
+      <div className="exploration-atmosphere" aria-hidden="true" />
       <header className="imagination-heading">
         <div>
           <span className="eyebrow">ONE DETAIL CAN OPEN A NEW DIRECTION</span>
@@ -185,6 +188,7 @@ export function ImaginationView({
       </header>
 
       <div className="imagination-columns">
+      <MetaphorConstellation session={session} selectedImageId={selectedImageId} onSelect={(id) => { setSelectedImageId(id); if (compactContext) setDrawer("context"); else setContextOpen(true); }} processing={processing && runStatus === "running"} />
       <div className="imagination-main">
       <section className="panel imagination-scene" aria-label="Current exploration">
         <div className="scene-toolbar">
@@ -257,7 +261,7 @@ export function ImaginationView({
       </div>
       {contextOpen && !compactContext && (
         <aside id="creative-context-panel" className="context-sidebar panel" aria-label="What we’ve discovered">
-          <CreativeContext session={session} onClose={() => {
+          <CreativeContext session={session} selectedImageId={selectedImageId} onSelectImage={setSelectedImageId} onClose={() => {
             setContextOpen(false);
             contextButtonRef.current?.focus();
           }} />
@@ -269,7 +273,7 @@ export function ImaginationView({
         aria-label={drawer === "context" ? "What we’ve discovered" : "Conversation"}
         onClose={() => setDrawer(null)} onCancel={() => setDrawer(null)}>
         {drawer === "context" && compactContext && (
-          <div id="creative-context-panel"><CreativeContext session={session}
+          <div id="creative-context-panel"><CreativeContext session={session} selectedImageId={selectedImageId} onSelectImage={setSelectedImageId}
             onClose={() => drawerRef.current?.close()} /></div>
         )}
         {drawer === "history" && <>

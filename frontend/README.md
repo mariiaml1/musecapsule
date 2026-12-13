@@ -191,3 +191,14 @@ from the entry screen. No live model call is needed to preview the artwork.
 The remaining Imagination, Ideas, and Blueprint stages retain their current layouts while
 the cinematic redesign advances page by page. Decorative capsule artwork is independent
 of extracted image fragments; it does not represent generated user content.
+
+## Metaphor constellation (second redesign stage)
+
+Imagination now uses separate atmospheric artwork and a reusable transparent sphere.
+Up to four persisted image fragments appear around the capsule; additional fragments
+remain accessible in the complete discoveries panel. Selecting a fragment focuses its
+exact saved source quote. The panel retains all hypothesis statuses, revisions and
+original messages. Capsule illumination follows the real message-stream run state;
+node and persistence status remain visible in the existing agent activity panel.
+The orbs are decorative containers for stored labels, not AI-generated illustrations
+or confidence scores.
