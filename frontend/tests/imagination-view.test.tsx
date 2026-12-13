@@ -140,5 +140,17 @@ it("uses a modal for compact screens and restores the sidebar when widened", () 
   resizeContext(false);
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByRole("complementary", { name: "What we’ve discovered" })).toBeTruthy();
-  expect(screen.getAllByRole("button", { name: /Golden note/ })).toHaveLength(1);
+  expect(within(screen.getByRole("complementary", { name: "What we’ve discovered" })).getByRole("button", { name: /Golden note/ })).toBeTruthy();
+});
+
+it("opens the exact source for a saved constellation fragment without generating content", () => {
+  const next = structuredClone(session);
+  next.images.push({ id: "i2", label: "Glass capsule", evidence: [{ message_id: "m1", quote: "A glass capsule" }] });
+  const { onSend, onGenerate } = setup(next);
+  fireEvent.click(screen.getByRole("button", { name: "Explore Glass capsule" }));
+  const context = screen.getByRole("complementary", { name: "What we’ve discovered" });
+  expect(within(context).getByRole("button", { name: /Glass capsule/ }).getAttribute("aria-pressed")).toBe("true");
+  expect(within(context).getByRole("region", { name: "Sources for Glass capsule" }).textContent).toContain("A glass capsule");
+  expect(onSend).not.toHaveBeenCalled();
+  expect(onGenerate).not.toHaveBeenCalled();
 });

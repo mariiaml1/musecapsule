@@ -1,0 +1,25 @@
+.cinematic-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--muse-midnight); pointer-events: none; }
+.cinematic-background img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.cinematic-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 11 27 / 16%), transparent 45%, rgb(13 11 27 / 35%)); }
+.glass-panel { border: 1px solid var(--muse-glass-border); border-radius: var(--muse-radius); background: linear-gradient(125deg, rgb(48 36 66 / 86%), rgb(24 19 45 / 80%)); box-shadow: inset 0 1px 2px rgb(245 240 255 / 20%), 0 12px 40px #0d0b1b60; backdrop-filter: blur(14px); }
+.cinematic-entry button.glow-button { color: var(--muse-light); font-size: 1.1rem; font-weight: 600; min-height: 64px; padding: 16px 38px; border-radius: 999px; border: 1px solid #ffe4af; background: linear-gradient(180deg, #766088b8, #37233ed9 60%, #9b624bca); box-shadow: inset 0 1px 8px #ffe4af77, inset 0 -3px 9px #ffc46b99, 0 0 9px #ffc46b77, 0 0 30px #ffc46b25; }
+.cinematic-entry button.glow-button:hover:not(:disabled) { box-shadow: inset 0 1px 8px #ffe4af99, 0 0 20px #ffc46b88; transform: translateY(-2px); }
+.cinematic-entry :is(button, input, textarea, summary):focus-visible { outline: none; box-shadow: var(--muse-focus); }
+.cinematic-entry button:disabled { cursor: not-allowed; opacity: .45; }
+.cinematic-nav { position: absolute; z-index: 5; left: 26px; top: 28px; width: 82px; padding: 10px 0 18px; border: 1px solid #b69af557; border-radius: 42px; background: linear-gradient(180deg, #18132d8c, #302442bc); backdrop-filter: blur(12px); box-shadow: inset 0 -3px 15px #ffc46b22; display: grid; gap: 15px; }
+.nav-emblem { height: 66px; display: grid; place-items: center; font-size: 34px; color: var(--muse-light); text-shadow: 0 0 18px #ffc46b; }
+.cinematic-nav button { position: relative; display: grid; place-items: center; border-radius: 22px; background: transparent; padding: 18px; border: 1px solid transparent; color: #e4d5f6; min-height: 72px; }
+.cinematic-nav svg { width: 30px; height: 30px; }
+.cinematic-nav button[aria-current] { color: var(--muse-light); background: linear-gradient(130deg, #8c608133, #ffc46b26); border-color: #ffc46b77; box-shadow: inset 0 0 20px #ffc46b1c; }
+.cinematic-nav button span { position: absolute; left: 92px; background: #18132df5; border: 1px solid var(--muse-glass-border); border-radius: 8px; padding: 8px 12px; opacity: 0; pointer-events: none; font-size: 13px; }
+.cinematic-nav button:is(:hover,:focus-visible) span { opacity: 1; }
+.muse-capsule { position: relative; isolation: isolate; width: 100%; height: 100%; }
+.muse-capsule img { position: relative; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+.capsule-aura { position: absolute; inset: 20% 10% 4%; border-radius: 50%; background: radial-gradient(ellipse, #ffc46b17, transparent 65%); animation: capsule-breathe 7s ease-in-out infinite alternate; }
+.capsule-orbit { position: absolute; left: -15%; right: -15%; bottom: 7%; height: 12%; border: 1px solid #ffc46b66; border-radius: 50%; box-shadow: 0 0 14px #ffc46b26, inset 0 0 15px #ffc46b19; }
+.muse-capsule[data-state='processing'] .capsule-aura { animation-duration: 1.4s; background: radial-gradient(ellipse, #ffc46b44, transparent 70%); }
+.ambient-particles { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.ambient-particles i { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #ffe4af; box-shadow: 0 0 7px #ffc46b; animation: mote-drift 9s var(--delay) ease-in-out infinite alternate; }
+@keyframes capsule-breathe { from { opacity: .4; transform: scale(.97); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes mote-drift { from { transform: translateY(0); opacity: .15; } to { transform: translateY(-22px); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .cinematic-entry *, .cinematic-entry *::before, .cinematic-entry *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

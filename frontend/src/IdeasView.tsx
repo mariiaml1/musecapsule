@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ProductIdea, Session } from "./types";
 import { IdeaOrigin } from "./IdeaOrigin";
+import { IdeaCarousel } from "./IdeaCarousel";
 import {
   foundationLabels,
   getIdeaFoundation,
@@ -116,6 +117,8 @@ export function IdeasView({
             : "Explore a scene first to extract its images."}</p>
         </div>
       ) : (
+        <>
+        <IdeaCarousel session={session} viewedId={viewed.id} onView={view} />
         <div className="ideas-layout">
           <aside className="panel concept-sidebar" aria-label="Concepts and versions">
             <div className="concept-sidebar-heading"><span className="eyebrow">CONCEPTS</span><span>{groups.length}</span></div>
@@ -202,6 +205,7 @@ export function IdeasView({
             </footer>
           </article>
         </div>
+        </>
       )}
     </section>
   );

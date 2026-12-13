@@ -1,6 +1,7 @@
 import type { Session } from "./types";
 import { IdeaOrigin } from "./IdeaOrigin";
 import { ReferenceForm } from "./ReferenceForm";
+import { MuseCapsule } from "./components/cinematic/CinematicScene";
 import "./BlueprintView.css";
 
 export function BlueprintView({
@@ -30,41 +31,96 @@ export function BlueprintView({
   const references = brief?.references ?? [];
   return (
     <section className="blueprint-workspace" aria-label="Blueprint workspace">
-      <header className="bp-hero">
-        <div>
-          <span className="eyebrow">FROM IDEA TO IMPLEMENTATION</span>
-          <h2>Engineering Blueprint</h2>
-          <h3>{selectedIdea?.title ?? "Give your idea a plan."}</h3>
-          <p className="bp-summary">
-            {brief?.idea_summary ??
-              selectedIdea?.description ??
-              "Choose an idea to develop into an engineering plan."}
-          </p>
-          {brief && (
-            <div className="bp-badges">
-              <span>AI-proposed plan</span>
-              <span>{brief.features.length} MVP features</span>
-              <span>
-                {brief.suggested_architecture.length} architecture components
-              </span>
+      <div
+        className="bp-materialization"
+        role="region"
+        aria-label="From imagination to engineering"
+      >
+        <div
+          className="bp-stage-track"
+          aria-label="Blueprint stage of the creative journey"
+        >
+          <span>IMAGINATION</span>
+          <span aria-hidden="true">✧ ━ ✧ ━ ✧ ━ ✦</span>
+          <strong>ENGINEERING</strong>
+        </div>
+        <div className="bp-visual-source">
+          <div className="bp-capsule-stage" aria-hidden="true">
+            <MuseCapsule />
+          </div>
+          <div className="bp-source-cards">
+            <span className="eyebrow">YOUR IMAGINED IMAGES</span>
+            {selectedIdea ? (
+              selectedIdea.image_ids.slice(0, 3).map((id, index) => (
+                <a key={id} href="#blueprint-context" className="bp-source-card">
+                  <span aria-hidden="true">✧</span>
+                  <span>
+                    {session.images.find((image) => image.id === id)?.label ??
+                      "Image unavailable"}
+                  </span>
+                  <small>{String(index + 1).padStart(2, "0")}</small>
+                </a>
+              ))
+            ) : (
+              <p className="bp-source-empty">Select an idea to reveal its origins.</p>
+            )}
+          </div>
+        </div>
+        <div className="bp-energy-path" aria-hidden="true" />
+        <div className="bp-engineering-stage">
+          <div className="bp-blueprint-display">
+            <div className="bp-display-topline">
+              <span>ENGINEERING BLUEPRINT</span>
+              <span>{brief ? "SAVED PROPOSAL" : "AWAITING A PLAN"}</span>
             </div>
-          )}
-        </div>
-        <div className="bp-hero-actions">
-          {selectedIdea ? (
-            <button onClick={onBuild} disabled={loading || foundationBlocked}>
-              {brief ? "Generate another blueprint" : "Build my idea ✦"}
-            </button>
-          ) : (
-            <button onClick={onIdeas}>Explore ideas</button>
-          )}
-          {brief && (
-            <p className="muted">
-              A new generation keeps your saved blueprints.
+            {brief ? (
+              <div className="bp-hologram" aria-hidden="true">
+                <img
+                  src="/art/blueprint-hologram.webp"
+                  alt=""
+                  width="1448"
+                  height="1086"
+                />
+              </div>
+            ) : (
+              <div className="bp-hologram-empty">
+                <span aria-hidden="true">✦</span>
+                <p>The engineering plan will appear here when you build your idea.</p>
+              </div>
+            )}
+            {brief && (
+              <p className="bp-display-footer">
+                {brief.features.length} proposed MVP features · {brief.suggested_architecture.length} suggested components
+              </p>
+            )}
+          </div>
+          <header className="bp-hero">
+            <span className="eyebrow">FROM IDEA TO IMPLEMENTATION</span>
+            <h2>Engineering Blueprint</h2>
+            <h3>{selectedIdea?.title ?? "Give your idea a plan."}</h3>
+            <p className="bp-summary">
+              {brief?.idea_summary ??
+                selectedIdea?.description ??
+                "Choose an idea to develop into an engineering plan."}
             </p>
-          )}
+            {brief && (
+              <div className="bp-badges"><span>AI-proposed plan</span></div>
+            )}
+            <div className="bp-hero-actions">
+              {selectedIdea ? (
+                <button onClick={onBuild} disabled={loading || foundationBlocked}>
+                  {brief ? "Generate another blueprint" : "Build my idea ✦"}
+                </button>
+              ) : (
+                <button onClick={onIdeas}>Explore ideas</button>
+              )}
+              {brief && (
+                <p className="muted">A new generation keeps your saved blueprints.</p>
+              )}
+            </div>
+          </header>
         </div>
-      </header>
+      </div>
       {foundationBlocked && (
         <div
           className="bp-warning"
@@ -192,7 +248,7 @@ export function BlueprintView({
             )}
           </section>
           {selectedIdea && (
-            <section className="bp-card">
+            <section className="bp-card" id="blueprint-context">
               <span className="eyebrow">CREATIVE FOUNDATION</span>
               <h3>Rooted in your imagination</h3>
               <div className="bp-badges">

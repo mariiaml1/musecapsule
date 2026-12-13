@@ -90,9 +90,30 @@ beforeEach(() => vi.resetAllMocks());
 afterEach(cleanup);
 
 describe("creative journey", () => {
+  it("uses the cinematic journey shell after restoring a saved session", async () => {
+    await restore();
+
+    expect(screen.getByRole("main").classList.contains("session-shell")).toBe(true);
+    const navigation = screen.getByRole("navigation", { name: "Creative journey" });
+    expect(navigation.classList.contains("cinematic-nav")).toBe(true);
+    expect(within(navigation).getByRole("button", { name: "Ideas" })).toBeTruthy();
+
+    navigate("Intention");
+    expect(screen.getByRole("region", { name: "Your intention" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Continue imagining →" }));
+    expect(screen.getByRole("heading", { name: "Imagination", exact: true })).toBeTruthy();
+    expect(api.streamMessage).not.toHaveBeenCalled();
+  });
+
   it("offers reference ingestion before an idea is selected", async () => {
     await restore();
     navigate("Blueprint");
+
+    const materialization = screen.getByRole("region", {
+      name: "From imagination to engineering",
+    });
+    expect(within(materialization).getByText("AWAITING A PLAN")).toBeTruthy();
+    expect(materialization.querySelector('img[src="/art/blueprint-hologram.webp"]')).toBeNull();
 
     fireEvent.click(screen.getByText("Add supporting material"));
 
@@ -300,20 +321,20 @@ describe("creative journey", () => {
         .hasAttribute("disabled"),
     ).toBe(true);
 
-    fireEvent.change(screen.getByLabelText("Your goal"), {
+    fireEvent.change(screen.getByLabelText(/What would you like to create/), {
       target: { value: "Build a creative tool" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Begin exploration/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Begin your journey/ }));
 
     await screen.findByRole("heading", { name: "Imagination", exact: true });
 
-    expect(screen.queryByLabelText("Your goal")).toBeNull();
+    expect(screen.queryByLabelText(/What would you like to create/)).toBeNull();
 
     navigate("Intention");
 
     expect(
-      screen.queryByRole("button", { name: /Begin exploration/ }),
+      screen.queryByRole("button", { name: /Begin your journey/ }),
     ).toBeNull();
 
     expect(api.createSession).toHaveBeenCalledTimes(1);
@@ -397,6 +418,18 @@ describe("creative journey", () => {
       ],
     });
     expect(screen.getByText("Saved blueprint")).toBeTruthy();
+    const materialization = screen.getByRole("region", {
+      name: "From imagination to engineering",
+    });
+    expect(within(materialization).getByText("Saved blueprint")).toBeTruthy();
+    expect(materialization.querySelector('img[src="/art/blueprint-hologram.webp"]')).toBeTruthy();
+    expect(within(materialization).getByRole("link", { name: /Note/ })).toBeTruthy();
+    const intention = screen.getByText("Your intention", { selector: "summary span" });
+    fireEvent.click(intention);
+    expect(screen.getByText("Revision 7")).toBeTruthy();
+    expect(within(materialization).getByRole("button", {
+      name: "Generate another blueprint",
+    })).toBeTruthy();
     expect(
       screen.getByText(
         "Meaning proposed by AI — not yet confirmed by the user.",

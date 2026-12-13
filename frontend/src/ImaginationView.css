@@ -109,3 +109,29 @@ body:has(.exploration-drawer[open]) { overflow: hidden; }
   .context-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meaning-card > summary { flex-wrap: wrap; }
 }
+
+/* Cinematic exploration keeps the source and conversation controls functional. */
+.cinematic-exploration { position: relative; isolation: isolate; max-width: 1360px; padding: 20px 28px 32px; border-radius: 30px; }
+.cinematic-exploration.with-context { max-width: 1440px; }
+.exploration-atmosphere { position: absolute; z-index: -2; inset: 0; border-radius: inherit; background: url('/art/exploration-world.webp') center / cover no-repeat; box-shadow: inset 0 0 90px #0d0b1b99; }
+.exploration-atmosphere::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #0d0b1b66, #0d0b1b16 50%, #0d0b1bb5); }
+.cinematic-exploration .imagination-heading { margin: 8px 0 16px; text-shadow: 0 2px 12px #0d0b1b; }
+.cinematic-exploration .imagination-columns { grid-template-columns: minmax(0, 1fr); }
+.cinematic-exploration.with-context .imagination-columns { grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); }
+.metaphor-constellation { position: relative; grid-column: 1; min-height: clamp(300px, 41vw, 480px); max-width: 760px; width: 100%; justify-self: center; }
+.constellation-capsule { position: absolute; width: 41%; height: 100%; left: 29.5%; top: 0; pointer-events: none; }
+.symbol-orb { position: absolute; z-index: 2; width: clamp(90px, 11vw, 143px); height: clamp(90px, 11vw, 143px); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 9px; border-radius: 50%; border: 1px solid #ffe4afba; background: url('/art/symbol-orb.webp') center / contain no-repeat; box-shadow: inset 0 2px 9px #ffe4afbb, inset -5px -8px 23px #b69af53d, 0 0 22px #ffc46b49; color: #fff3da; text-align: center; backdrop-filter: blur(4px); transition: transform .25s ease, box-shadow .25s ease; }
+.symbol-orb:hover, .symbol-orb:focus-visible, .symbol-orb[aria-pressed='true'] { transform: scale(1.08); border-color: #ffe4af; box-shadow: inset 0 2px 12px #ffe4afbb, 0 0 30px #ffc46bba; }
+.symbol-orb:focus-visible { outline: 3px solid var(--muse-lavender); outline-offset: 4px; }
+.orb-art { display: block; width: 26%; height: 26%; border: 1px solid #ffe4afa3; border-radius: 50%; background: radial-gradient(circle, #ffe4af, #ffc46b8c 35%, transparent 75%); box-shadow: 0 0 15px #ffc46b83; }
+.orb-label { display: block; font-size: 13px; line-height: 1.25; margin-top: 5px; overflow-wrap: anywhere; max-height: 3.8em; overflow: hidden; }
+.orb-position-0 { left: 6%; top: 6%; }.orb-position-1 { right: 7%; top: 8%; }.orb-position-2 { left: 8%; bottom: 8%; }.orb-position-3 { right: 6%; bottom: 7%; }
+.constellation-more, .constellation-empty { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); margin: 0; padding: 4px 12px; border-radius: 16px; background: #18132deb; color: #ffe4af; font-size: 12px; text-align: center; }
+.cinematic-exploration .imagination-main { grid-column: 1; }
+.cinematic-exploration .context-sidebar { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 12px; background: #1b1725e8; border-color: #b69af577; backdrop-filter: blur(18px); }
+.cinematic-exploration .imagination-scene { border: 1px solid #b69af57a; background: #1b1725e3; backdrop-filter: blur(16px); }
+.cinematic-exploration .guide-question { border-color: #ffc46b77; background: #33263fdd; }
+.cinematic-exploration .ideas-next { padding: 16px; border-radius: 20px; background: #18132dc9; }
+@media (max-width: 1000px) { .cinematic-exploration.with-context .imagination-columns { grid-template-columns: minmax(0, 1fr); }.cinematic-exploration .context-sidebar { display: none; } }
+@media (max-width: 720px) { .cinematic-exploration { padding: 14px; }.metaphor-constellation { min-height: 300px; }.constellation-capsule { width: 55%; left: 22.5%; }.symbol-orb { width: 92px; height: 92px; }.orb-position-0 { left: 0; }.orb-position-1 { right: 0; }.orb-position-2 { left: 1%; }.orb-position-3 { right: 0; }.orb-label { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .symbol-orb { transition: none; } }

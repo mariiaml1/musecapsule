@@ -1,0 +1,13 @@
+:root {
+  --muse-midnight: #0d0b1b;
+  --muse-indigo: #18132d;
+  --muse-glass: #302442;
+  --muse-gold: #ffc46b;
+  --muse-light: #ffe4af;
+  --muse-lavender: #b69af5;
+  --muse-text: #f5f0ff;
+  --muse-muted: #b8aecf;
+  --muse-glass-border: rgb(182 154 245 / 46%);
+  --muse-radius: 26px;
+  --muse-focus: 0 0 0 3px var(--muse-midnight), 0 0 0 5px var(--muse-light);
+}

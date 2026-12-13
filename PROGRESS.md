@@ -201,3 +201,79 @@ Default database: data/musecapsule.db; never commit local databases or credentia
 External DevKit pin: 0a36fefeb913055c8c7a1a29b63d82b96b2e841a.
 This SHA belongs to the DevKit, not MuseCapsule. Live calls consume account allowance.
 Follow README.md for its setup; tests require no live ChatGPT authorization.
+
+## Cinematic UI redesign — entry checkpoint (2026-12-13)
+
+A distinct cinematic Intention/entry screen now layers an atmospheric WebP background,
+transparent glass-capsule artwork, native narrative and goal inputs, and journey navigation.
+It retains optional constraints and session restore. The first scene, when present, streams
+once after session creation; interrupted exploration preserves the created session and draft.
+Entry tests cover first-scene success, interruption, creation failure and duplicate submit.
+Existing Imagination, Ideas and Blueprint screens are unchanged at this checkpoint.
+Further stages still need their own artwork, state-driven visuals, browser comparisons and
+accessibility review. The first desktop browser render was inspected; compact viewport and
+the final post-adjustment browser render have not yet been confirmed.
+
+## Cinematic UI redesign — exploration checkpoint (2026-12-13)
+
+The Imagination view displays up to four persisted image fragments in a capsule-centered
+constellation over separate fantasy artwork. Selecting a symbol focuses its exact source
+in the original discoveries panel, which retains all hypotheses, history and messages.
+The composer, optional idea generation and real SSE activity remain unchanged.
+Frontend build, 30 Node tests, 38 UI tests and lint passed. A final live screenshot and
+small-window visual comparison for this new stage remain outstanding.
+
+## Cinematic UI redesign — ideas checkpoint (2026-12-13)
+
+Idea Discovery now presents saved product ideas in a navigable scenic glass carousel
+with a central decorative capsule. Cards expose actual titles, descriptions, source-image
+labels and foundation state. Browsing stays separate from saved selection, with version
+history and provenance below. Frontend build, 30 Node tests, 40 UI tests and lint passed.
+Card ornaments are abstract; arbitrary user-specific generated illustrations are not
+implemented. The page still requires a live browser screenshot and visual comparison.
+
+## Cinematic UI redesign — blueprint checkpoint (2026-12-13)
+
+Blueprint Materialization now presents the capsule and real selected idea in a
+gold-lit glass engineering workspace over independent fantasy artwork. Existing brief
+sections, RAG citations, provenance, historical blueprints and blocked-foundation
+behavior remain intact. Frontend build, 30 Node tests, 40 UI tests and lint passed.
+A live screenshot and visual comparison against the fourth reference are outstanding.
+
+## Cinematic UI redesign — restored-session shell (2026-12-13)
+
+A manual screenshot exposed the old horizontal navigation and header after session
+restore, despite the redesigned entry and page content. The shared restored-session
+shell now uses the same capsule journey navigation and glass styling throughout;
+saved Intention also has a dedicated scenic view. The goal, session details and
+actual agent activity remain available. Frontend build, 30 Node tests, 41 UI tests
+and lint passed. A live comparison of the revised shell remains outstanding.
+
+## Cinematic UI redesign — blueprint composition revision (2026-12-13)
+
+The first user screenshot showed that the Blueprint hero remained a large text card
+instead of the reference's capsule-to-hologram composition. It now presents saved
+source-image labels, a separate golden hologram asset when a brief exists, and a
+compact real-data summary with the existing generation action. Long blueprint text,
+research citations and historical provenance remain readable below. The session goal
+is available via a compact disclosure. Frontend build, 30 Node tests, 41 UI tests and
+lint passed. The revised composition still needs a live screenshot comparison.
+
+## Cinematic UI redesign — session-layout correction (2026-12-13)
+
+Screenshots of restored Imagination and Ideas showed that the former full-width
+session header and goal banner consumed much of the scene and the fixed navigation
+overlapped content. Restored stages now use compact header/goal disclosures and a
+dedicated navigation gutter. The Imagination scene receives more viewport space.
+The Ideas carousel wraps visually and by arrow navigation, centering the current
+idea at list boundaries without changing the persisted selection. Frontend build,
+30 Node tests, 41 UI tests and lint passed. Revised screenshots remain to be checked.
+
+## Cinematic UI redesign — full-window stages (2026-12-13)
+
+A subsequent screenshot made the remaining nested-scene problem clear: the page
+background sat inside a bordered artwork panel on top of another background.
+Restored Intention, Imagination, Ideas and Blueprint now share one full-window
+atmospheric layer per stage, with functional cards above it. The sidebar is fixed
+at the viewport edge and stage content reserves a separate gutter. Frontend build,
+30 Node tests, 41 UI tests and lint passed. Final screenshot comparison remains open.

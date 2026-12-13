@@ -178,3 +178,73 @@ This screenshot uses synthetic sample data with a mocked API.
   server confirms completion and the session is reloaded.
 - Future reference material can be presented separately in Discoveries; retrieval,
   document upload, and invented image thumbnails are not implemented here.
+
+## Cinematic entry (first redesign stage)
+
+The new entry uses separate optimized WebP environment and transparent capsule artwork in
+`public/art/`, plus real HTML controls. Enter a goal and optionally a first imagined scene;
+submitting creates one session and then explores that scene through the existing SSE
+endpoint. Constraints remain optional. If the first stream fails, the created session and
+unsent scene remain available for retry from Imagination. Session restore remains available
+from the entry screen. No live model call is needed to preview the artwork.
+
+The remaining Imagination, Ideas, and Blueprint stages retain their current layouts while
+the cinematic redesign advances page by page. Decorative capsule artwork is independent
+of extracted image fragments; it does not represent generated user content.
+
+## Metaphor constellation (second redesign stage)
+
+Imagination now uses separate atmospheric artwork and a reusable transparent sphere.
+Up to four persisted image fragments appear around the capsule; additional fragments
+remain accessible in the complete discoveries panel. Selecting a fragment focuses its
+exact saved source quote. The panel retains all hypothesis statuses, revisions and
+original messages. Capsule illumination follows the real message-stream run state;
+node and persistence status remain visible in the existing agent activity panel.
+The orbs are decorative containers for stored labels, not AI-generated illustrations
+or confidence scores.
+
+## Idea discovery carousel (third redesign stage)
+
+The Ideas view now shows a cinematic carousel above the existing detailed workspace.
+Cards use the persisted idea title, description, image-fragment labels and foundation
+status. Browsing with arrow buttons or cards changes only the viewed version; the saved
+blueprint selection remains distinct and marked. Version ancestry, source evidence,
+comparison and explicit selection stay available in the detailed area below. The
+ornament inside each card is decorative, not an AI-generated illustration of that idea.
+
+## Blueprint materialization (fourth redesign stage)
+
+The Blueprint view places the reusable capsule beside a golden glass workspace over
+separate atmospheric artwork. The saved idea, brief, MVP scope, suggested architecture,
+acceptance criteria, source images and hypothesis provenance remain actual session data.
+Supporting material and exact RAG citations stay in the context column. Decorative
+connections are visual motifs, not workflow progress or external validation. A missing
+or inactive hypothesis still blocks new blueprint generation while saved briefs remain
+readable. Long-form sections stack in smaller windows.
+
+The materialization scene now shows up to three real source-image labels beside the
+capsule and a separate transparent decorative hologram only when a saved brief exists.
+The hologram contains no generated plan data; the actual MVP, architecture, sources,
+RAG citations and risks remain in the structured reading area below. Before generation
+the visual panel explicitly says that the plan is awaiting creation. The long session
+goal is available through a compact disclosure on the Blueprint stage.
+
+## Restored-session shell
+
+Opening a saved session now keeps the cinematic journey navigation and glass
+header across Intention, Imagination, Ideas, and Blueprint. The session goal,
+constraints, ID and revision remain accessible; switching stages is view-only
+and does not call an agent. The saved-session Intention page reuses the capsule
+artwork around the persisted goal. The entry screen retains its separate form.
+
+The restored-session header and goal disclosure are compact so the scenic stages
+start near the top of the window. The navigation rail has a dedicated gutter and
+does not cover stage content. Idea browsing wraps at either end of the saved list,
+keeping the current idea centered with neighboring cards on both sides. Wrapping
+changes the viewed card only; selecting an idea still requires an explicit action.
+
+The atmospheric artwork is now a single full-window background for each restored
+stage. Intention, Imagination, Ideas and Blueprint place their real controls and
+readable glass content directly on that environment, without a second framed
+landscape inside it. The fixed sidebar sits at the viewport edge with space reserved
+for page content at desktop and compact window sizes.

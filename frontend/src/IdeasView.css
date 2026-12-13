@@ -95,3 +95,26 @@
 @media (prefers-reduced-motion: no-preference) {
   .concept-trigger, .version-trigger { transition: background 120ms ease, border-color 120ms ease; }
 }
+
+/* Scenic browsing sits above the existing detailed provenance workspace. */
+.idea-carousel { position: relative; isolation: isolate; height: 650px; overflow: hidden; margin-bottom: 24px; border: 1px solid #b69af578; border-radius: 30px; background: linear-gradient(#0d0b1b44, #0d0b1b99), url('/art/ideas-world.webp') center / cover; }
+.idea-carousel-progress { position: absolute; z-index: 4; left: 50%; top: 12px; transform: translateX(-50%); margin: 0; padding: 10px 20px; border: 1px solid #ffe4af91; border-radius: 40px; background: #231a37db; color: #ffe4af; font-size: 14px; white-space: nowrap; }
+.idea-carousel-cards { position: absolute; inset: 74px 75px 170px; display: flex; align-items: center; justify-content: center; perspective: 1000px; pointer-events: none; }
+.cinematic-idea-card { position: absolute; left: 50%; top: 50%; width: min(29%, 300px); min-width: 185px; height: 100%; max-height: 390px; margin: 0; padding: 17px; display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 26px; border: 1px solid #b69af5a0; background: linear-gradient(140deg, #61507cce, #1b1725e9 70%); box-shadow: inset 0 1px 12px #fff2, 0 12px 36px #0d0b1bad; backdrop-filter: blur(9px); color: #f5f0ff; text-align: center; pointer-events: auto; overflow: hidden; transform: translate(calc(-50% + var(--card-position) * 91%), -50%) rotateY(calc(var(--card-position) * -9deg)); transition: transform 240ms ease, box-shadow 240ms ease; }
+.cinematic-idea-card.is-current { z-index: 3; border-color: #ffc46b; box-shadow: inset 0 0 15px #ffc46b3b, 0 0 32px #ffc46b75, 0 12px 36px #0d0b1bad; }
+.cinematic-idea-card.is-chosen { outline: 2px solid #ffe4af; outline-offset: -5px; }
+.cinematic-idea-card:focus-visible { outline: 3px solid #ffe4af; outline-offset: 4px; }
+.cinematic-card-index { font-size: 10px; letter-spacing: .12em; color: #ffe4af; }
+.cinematic-card-art { width: 76px; height: 76px; flex: 0 0 auto; border-radius: 50%; background: radial-gradient(circle, #ffc46bce, #513c67a8 30%, #18132d 69%), url('/art/symbol-orb.webp') center / contain; box-shadow: inset 0 0 18px #ffe4af88, 0 0 17px #ffc46b69; }
+.cinematic-idea-card strong { font: 500 clamp(18px, 1.8vw, 25px)/1.2 Georgia, serif; }
+.cinematic-card-description { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.cinematic-card-basis, .cinematic-card-foundation { max-width: 100%; color: #e7d3f6; font-size: 11px; line-height: 1.4; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cinematic-card-foundation { color: #ffe4af; }
+.cinematic-card-action { margin-top: auto; padding: 7px 14px; border: 1px solid #ffe4af99; border-radius: 24px; font-size: 12px; color: #ffe4af; }
+.idea-carousel-arrow { position: absolute; z-index: 4; top: 37%; width: 50px; height: 50px; padding: 0; border-radius: 50%; border: 1px solid #ffe4af; background: #302442e3; color: #ffe4af; font-size: 32px; }
+.idea-carousel-arrow:disabled { opacity: .35; }.idea-carousel-arrow.previous { left: 15px; }.idea-carousel-arrow.next { right: 15px; }
+.idea-carousel-capsule { position: absolute; width: 160px; height: 180px; left: 50%; bottom: -12px; transform: translateX(-50%); pointer-events: none; }
+.idea-carousel-note { position: absolute; right: 20px; bottom: 14px; max-width: 230px; font-size: 12px; text-shadow: 0 2px 10px #0d0b1b; }
+@media (max-width: 850px) { .idea-carousel-cards { inset-inline: 50px; }.cinematic-idea-card { width: 43%; } }
+@media (max-width: 680px) { .idea-carousel { height: 550px; }.idea-carousel-cards { inset: 78px 45px 130px; }.cinematic-idea-card { width: 85%; }.cinematic-idea-card:not(.is-current) { visibility: hidden; pointer-events: none; }.idea-carousel-arrow { top: 40%; width: 38px; height: 38px; font-size: 27px; }.idea-carousel-arrow.previous { left: 5px; }.idea-carousel-arrow.next { right: 5px; }.idea-carousel-capsule { width: 130px; height: 145px; }.idea-carousel-progress { white-space: normal; min-width: 210px; text-align: center; }.idea-carousel-note { width: 130px; right: 6px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .cinematic-idea-card { transition: none; } }

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ImaginationEntry } from "./ImaginationEntry";
+import { NavigationSidebar } from "./components/cinematic/CinematicScene";
 import {
   createSession,
   loadSession,
@@ -16,15 +18,16 @@ import { AgentActivity } from "./AgentActivity";
 import { BlueprintView } from "./BlueprintView";
 import { IdeasView } from "./IdeasView";
 import {
-  JourneyNav,
   GoalSummary,
   IntentionView,
   ImaginationView,
 } from "./JourneyViews";
+import "./SessionShell.css";
 import { restoredStage } from "./journey";
 import type { Stage } from "./journey";
 
 export default function App() {
+  const entryLock = useRef(false);
   const [stage, setStage] = useState<Stage>("intention");
   const [goal, setGoal] = useState("");
   const [constraints, setConstraints] = useState("");
@@ -147,8 +150,10 @@ export default function App() {
   async function handleSendMessage() {
     if (!session || !narrative.trim() || loading) return;
 
-    const currentSessionId = session.id;
-    const text = narrative;
+    await exploreMessage(session.id, narrative);
+  }
+
+  async function exploreMessage(currentSessionId: string, text: string) {
     setPendingMessage(text);
 
     setLoading(true);
@@ -207,21 +212,33 @@ export default function App() {
     }
   }
 
-  function handleCreate() {
+  async function handleCreate() {
+    if (loading || entryLock.current) return;
     if (!goal.trim()) {
       setError("Please enter your goal.");
       return;
     }
 
-    void run(() =>
-      createSession({
+    entryLock.current = true;
+    setLoading(true);
+    setError("");
+    const firstScene = narrative;
+    try {
+      const created = await createSession({
         goal: goal.trim(),
-        constraints: constraints
-          .split("\n")
-          .map((value) => value.trim())
-          .filter(Boolean),
-      }),
-    );
+        constraints: constraints.split("\n").map((value) => value.trim()).filter(Boolean),
+      });
+      // Keep the saved session even if the first exploration fails.
+      setSession(created);
+      setSessionId(created.id);
+      setStage("imagination");
+      if (firstScene.trim()) await exploreMessage(created.id, firstScene);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Session creation failed.");
+    } finally {
+      entryLock.current = false;
+      setLoading(false);
+    }
   }
 
   function handleRestore() {
@@ -330,14 +347,7 @@ export default function App() {
     }
   }
 
-  return (
-    <main className="app-shell">
-      <header className="app-header">
-        <div>
-          <span className="eyebrow">AI IMAGINATION ENGINE</span>
-          <h1>MuseCapsule</h1>
-          <p className="muted">Where imagination becomes an idea.</p>
-        </div>
+  const restoreControls = (
         <details className="restore">
           <summary>Continue an exploration</summary>
           <label htmlFor="session">Session ID</label>
@@ -354,9 +364,32 @@ export default function App() {
             Open session
           </button>
         </details>
+  );
+
+  if (!session && stage === "intention") {
+    return <ImaginationEntry
+      goal={goal} narrative={narrative} constraints={constraints}
+      onGoal={setGoal} onNarrative={setNarrative} onConstraints={setConstraints}
+      onCreate={() => void handleCreate()} loading={loading} error={error}
+      restore={restoreControls}
+    />;
+  }
+
+  return (
+    <main className={`app-shell session-shell session-stage-${stage}`}>
+      <NavigationSidebar stage={stage} hasSession={!!session} onNavigate={setStage} />
+      <header className="app-header session-header">
+        <div className="session-brand">
+          <span className="eyebrow">AI IMAGINATION ENGINE</span>
+          <h1>MuseCapsule <span>AI</span></h1>
+          <p>Where imagination becomes engineering.</p>
+        </div>
+        <div className="session-header-tools">
+          <p className="session-stage-label">{stage[0].toUpperCase() + stage.slice(1)} <span aria-hidden="true">✦</span></p>
+          {restoreControls}
+        </div>
       </header>
-      {session && <GoalSummary session={session} />}
-      <JourneyNav stage={stage} onNavigate={setStage} hasSession={!!session} />
+      {session && <GoalSummary session={session} compact />}
       {error && (
         <p role="alert" className="error">
           {error}
