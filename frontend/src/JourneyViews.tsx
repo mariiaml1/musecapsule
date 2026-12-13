@@ -5,7 +5,21 @@ import { MuseCapsule } from "./components/cinematic/CinematicScene";
 import type { AgentRunStatus } from "./agent-events";
 import "./ImaginationView.css";
 import type { Session } from "./types";
-export function GoalSummary({ session }: { session: Session }) {
+export function GoalSummary({ session, compact = false }: { session: Session; compact?: boolean }) {
+  if (compact) {
+    return (
+      <details className="goal-summary goal-summary-compact">
+        <summary><span>Your intention</span><strong>{session.intent.goal}</strong></summary>
+        <div className="idea-sources">
+          {session.intent.constraints.map((constraint, index) => (
+            <span className="source-tag" key={index}>{constraint}</span>
+          ))}
+        </div>
+        <p className="session-id">Session ID: {session.id}</p>
+        <p className="muted">Revision {session.revision}</p>
+      </details>
+    );
+  }
   return (
     <aside className="goal-summary">
       <div>

@@ -20,6 +20,42 @@
 .session-shell.session-stage-blueprint::before {
   background-image: linear-gradient(180deg, #0d0b1bdb, #0d0b1bf3 72%), url('/art/blueprint-world.webp');
 }
+.session-stage-blueprint .session-header {
+  padding: 0 0 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.session-shell .goal-summary-compact {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 0 14px;
+  background: #302442c9;
+}
+.session-shell .goal-summary-compact summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.session-shell .goal-summary-compact summary span { flex: 0 0 auto; color: var(--muse-light); font-size: 12px; }
+.session-shell .goal-summary-compact summary strong {
+  display: block;
+  min-width: 0;
+  max-width: 540px;
+  margin: 0;
+  color: var(--muse-muted);
+  font-size: 12px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-shell .goal-summary-compact[open] { padding-bottom: 10px; }
 .session-shell > .cinematic-nav {
   position: fixed;
   top: 26px;

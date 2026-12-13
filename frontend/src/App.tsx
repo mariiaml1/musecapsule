@@ -389,7 +389,7 @@ export default function App() {
           {restoreControls}
         </div>
       </header>
-      {session && <GoalSummary session={session} />}
+      {session && <GoalSummary session={session} compact={stage === "blueprint"} />}
       {error && (
         <p role="alert" className="error">
           {error}

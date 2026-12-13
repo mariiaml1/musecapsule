@@ -248,3 +248,13 @@ shell now uses the same capsule journey navigation and glass styling throughout;
 saved Intention also has a dedicated scenic view. The goal, session details and
 actual agent activity remain available. Frontend build, 30 Node tests, 41 UI tests
 and lint passed. A live comparison of the revised shell remains outstanding.
+
+## Cinematic UI redesign — blueprint composition revision (2026-12-13)
+
+The first user screenshot showed that the Blueprint hero remained a large text card
+instead of the reference's capsule-to-hologram composition. It now presents saved
+source-image labels, a separate golden hologram asset when a brief exists, and a
+compact real-data summary with the existing generation action. Long blueprint text,
+research citations and historical provenance remain readable below. The session goal
+is available via a compact disclosure. Frontend build, 30 Node tests, 41 UI tests and
+lint passed. The revised composition still needs a live screenshot comparison.

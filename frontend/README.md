@@ -222,6 +222,13 @@ connections are visual motifs, not workflow progress or external validation. A m
 or inactive hypothesis still blocks new blueprint generation while saved briefs remain
 readable. Long-form sections stack in smaller windows.
 
+The materialization scene now shows up to three real source-image labels beside the
+capsule and a separate transparent decorative hologram only when a saved brief exists.
+The hologram contains no generated plan data; the actual MVP, architecture, sources,
+RAG citations and risks remain in the structured reading area below. Before generation
+the visual panel explicitly says that the plan is awaiting creation. The long session
+goal is available through a compact disclosure on the Blueprint stage.
+
 ## Restored-session shell
 
 Opening a saved session now keeps the cinematic journey navigation and glass

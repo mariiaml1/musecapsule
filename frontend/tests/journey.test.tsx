@@ -109,6 +109,12 @@ describe("creative journey", () => {
     await restore();
     navigate("Blueprint");
 
+    const materialization = screen.getByRole("region", {
+      name: "From imagination to engineering",
+    });
+    expect(within(materialization).getByText("AWAITING A PLAN")).toBeTruthy();
+    expect(materialization.querySelector('img[src="/art/blueprint-hologram.webp"]')).toBeNull();
+
     fireEvent.click(screen.getByText("Add supporting material"));
 
     expect(
@@ -416,6 +422,11 @@ describe("creative journey", () => {
       name: "From imagination to engineering",
     });
     expect(within(materialization).getByText("Saved blueprint")).toBeTruthy();
+    expect(materialization.querySelector('img[src="/art/blueprint-hologram.webp"]')).toBeTruthy();
+    expect(within(materialization).getByRole("link", { name: /Note/ })).toBeTruthy();
+    const intention = screen.getByText("Your intention", { selector: "summary span" });
+    fireEvent.click(intention);
+    expect(screen.getByText("Revision 7")).toBeTruthy();
     expect(within(materialization).getByRole("button", {
       name: "Generate another blueprint",
     })).toBeTruthy();
