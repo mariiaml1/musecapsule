@@ -90,6 +90,21 @@ beforeEach(() => vi.resetAllMocks());
 afterEach(cleanup);
 
 describe("creative journey", () => {
+  it("uses the cinematic journey shell after restoring a saved session", async () => {
+    await restore();
+
+    expect(screen.getByRole("main").classList.contains("session-shell")).toBe(true);
+    const navigation = screen.getByRole("navigation", { name: "Creative journey" });
+    expect(navigation.classList.contains("cinematic-nav")).toBe(true);
+    expect(within(navigation).getByRole("button", { name: "Ideas" })).toBeTruthy();
+
+    navigate("Intention");
+    expect(screen.getByRole("region", { name: "Your intention" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Continue imagining →" }));
+    expect(screen.getByRole("heading", { name: "Imagination", exact: true })).toBeTruthy();
+    expect(api.streamMessage).not.toHaveBeenCalled();
+  });
+
   it("offers reference ingestion before an idea is selected", async () => {
     await restore();
     navigate("Blueprint");

@@ -221,3 +221,11 @@ Supporting material and exact RAG citations stay in the context column. Decorati
 connections are visual motifs, not workflow progress or external validation. A missing
 or inactive hypothesis still blocks new blueprint generation while saved briefs remain
 readable. Long-form sections stack in smaller windows.
+
+## Restored-session shell
+
+Opening a saved session now keeps the cinematic journey navigation and glass
+header across Intention, Imagination, Ideas, and Blueprint. The session goal,
+constraints, ID and revision remain accessible; switching stages is view-only
+and does not call an agent. The saved-session Intention page reuses the capsule
+artwork around the persisted goal. The entry screen retains its separate form.

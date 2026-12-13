@@ -1,37 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CreativeContext } from "./CreativeContext";
 import { MetaphorConstellation } from "./MetaphorConstellation";
+import { MuseCapsule } from "./components/cinematic/CinematicScene";
 import type { AgentRunStatus } from "./agent-events";
 import "./ImaginationView.css";
 import type { Session } from "./types";
-import { stages } from "./journey";
-import type { Stage } from "./journey";
-export function JourneyNav({
-  stage,
-  onNavigate,
-  hasSession,
-}: {
-  stage: Stage;
-  onNavigate: (stage: Stage) => void;
-  hasSession: boolean;
-}) {
-  return (
-    <nav className="journey-nav" aria-label="Creative journey">
-      {stages.map((item, i) => (
-        <button
-          key={item}
-          className={stage === item ? "current" : "secondary"}
-          aria-current={stage === item ? "page" : undefined}
-          disabled={!hasSession && item !== "intention"}
-          onClick={() => onNavigate(item)}
-        >
-          <span>0{i + 1}</span>
-          {item[0].toUpperCase() + item.slice(1)}
-        </button>
-      ))}
-    </nav>
-  );
-}
 export function GoalSummary({ session }: { session: Session }) {
   return (
     <aside className="goal-summary">
@@ -73,46 +46,62 @@ export function IntentionView({
   loading: boolean;
   onContinue: () => void;
 }) {
+  if (session) {
+    return (
+      <section className="session-intention" aria-label="Your intention">
+        <div className="session-intention-capsule" aria-hidden="true">
+          <MuseCapsule />
+        </div>
+        <div className="session-intention-content">
+          <span className="eyebrow">THE BEGINNING OF YOUR JOURNEY</span>
+          <h2>What would you like to create?</h2>
+          <p>{session.intent.goal}</p>
+          {session.intent.constraints.length > 0 && (
+            <div className="idea-sources" aria-label="Your constraints">
+              {session.intent.constraints.map((constraint, index) => (
+                <span className="source-tag" key={index}>
+                  {constraint}
+                </span>
+              ))}
+            </div>
+          )}
+          <p>Your intention guides the exploration as your ideas develop.</p>
+          <button type="button" onClick={onContinue}>
+            Continue imagining →
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="panel intention">
       <span className="eyebrow">A PLACE TO BEGIN</span>
       <h2>What would you like to create?</h2>
-      {session ? (
-        <>
-          <p>
-            Your intention guides the exploration. Return to any stage as your
-            ideas develop.
-          </p>
-          <button onClick={onContinue}>Continue imagining →</button>
-        </>
-      ) : (
-        <>
-          <p className="muted">
-            Bring a goal. A spontaneous image can open an unexpected path.
-          </p>
-          <label htmlFor="goal">Your goal</label>
-          <textarea
-            id="goal"
-            value={goal}
-            onChange={(e) => onGoal(e.target.value)}
-            rows={3}
-            disabled={loading}
-            placeholder="Build an unusual AI-agent portfolio project"
-          />
-          <label htmlFor="constraints">Constraints (one per line)</label>
-          <textarea
-            id="constraints"
-            value={constraints}
-            onChange={(e) => onConstraints(e.target.value)}
-            rows={3}
-            disabled={loading}
-            placeholder={"Solo development\nSmall MVP"}
-          />
-          <button onClick={onCreate} disabled={loading}>
-            Begin exploration ✦
-          </button>
-        </>
-      )}
+      <p className="muted">
+        Bring a goal. A spontaneous image can open an unexpected path.
+      </p>
+      <label htmlFor="goal">Your goal</label>
+      <textarea
+        id="goal"
+        value={goal}
+        onChange={(e) => onGoal(e.target.value)}
+        rows={3}
+        disabled={loading}
+        placeholder="Build an unusual AI-agent portfolio project"
+      />
+      <label htmlFor="constraints">Constraints (one per line)</label>
+      <textarea
+        id="constraints"
+        value={constraints}
+        onChange={(e) => onConstraints(e.target.value)}
+        rows={3}
+        disabled={loading}
+        placeholder={"Solo development\nSmall MVP"}
+      />
+      <button onClick={onCreate} disabled={loading}>
+        Begin exploration ✦
+      </button>
     </section>
   );
 }

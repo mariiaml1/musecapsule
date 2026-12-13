@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ImaginationEntry } from "./ImaginationEntry";
+import { NavigationSidebar } from "./components/cinematic/CinematicScene";
 import {
   createSession,
   loadSession,
@@ -17,11 +18,11 @@ import { AgentActivity } from "./AgentActivity";
 import { BlueprintView } from "./BlueprintView";
 import { IdeasView } from "./IdeasView";
 import {
-  JourneyNav,
   GoalSummary,
   IntentionView,
   ImaginationView,
 } from "./JourneyViews";
+import "./SessionShell.css";
 import { restoredStage } from "./journey";
 import type { Stage } from "./journey";
 
@@ -375,17 +376,20 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="app-header">
-        <div>
+    <main className={`app-shell session-shell session-stage-${stage}`}>
+      <NavigationSidebar stage={stage} hasSession={!!session} onNavigate={setStage} />
+      <header className="app-header session-header">
+        <div className="session-brand">
           <span className="eyebrow">AI IMAGINATION ENGINE</span>
-          <h1>MuseCapsule</h1>
-          <p className="muted">Where imagination becomes an idea.</p>
+          <h1>MuseCapsule <span>AI</span></h1>
+          <p>Where imagination becomes engineering.</p>
         </div>
-        {restoreControls}
+        <div className="session-header-tools">
+          <p className="session-stage-label">{stage[0].toUpperCase() + stage.slice(1)} <span aria-hidden="true">✦</span></p>
+          {restoreControls}
+        </div>
       </header>
       {session && <GoalSummary session={session} />}
-      <JourneyNav stage={stage} onNavigate={setStage} hasSession={!!session} />
       {error && (
         <p role="alert" className="error">
           {error}

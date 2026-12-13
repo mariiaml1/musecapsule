@@ -239,3 +239,12 @@ gold-lit glass engineering workspace over independent fantasy artwork. Existing 
 sections, RAG citations, provenance, historical blueprints and blocked-foundation
 behavior remain intact. Frontend build, 30 Node tests, 40 UI tests and lint passed.
 A live screenshot and visual comparison against the fourth reference are outstanding.
+
+## Cinematic UI redesign — restored-session shell (2026-12-13)
+
+A manual screenshot exposed the old horizontal navigation and header after session
+restore, despite the redesigned entry and page content. The shared restored-session
+shell now uses the same capsule journey navigation and glass styling throughout;
+saved Intention also has a dedicated scenic view. The goal, session details and
+actual agent activity remain available. Frontend build, 30 Node tests, 41 UI tests
+and lint passed. A live comparison of the revised shell remains outstanding.
