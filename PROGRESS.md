@@ -268,3 +268,12 @@ dedicated navigation gutter. The Imagination scene receives more viewport space.
 The Ideas carousel wraps visually and by arrow navigation, centering the current
 idea at list boundaries without changing the persisted selection. Frontend build,
 30 Node tests, 41 UI tests and lint passed. Revised screenshots remain to be checked.
+
+## Cinematic UI redesign — full-window stages (2026-12-13)
+
+A subsequent screenshot made the remaining nested-scene problem clear: the page
+background sat inside a bordered artwork panel on top of another background.
+Restored Intention, Imagination, Ideas and Blueprint now share one full-window
+atmospheric layer per stage, with functional cards above it. The sidebar is fixed
+at the viewport edge and stage content reserves a separate gutter. Frontend build,
+30 Node tests, 41 UI tests and lint passed. Final screenshot comparison remains open.

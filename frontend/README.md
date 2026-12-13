@@ -242,3 +242,9 @@ start near the top of the window. The navigation rail has a dedicated gutter and
 does not cover stage content. Idea browsing wraps at either end of the saved list,
 keeping the current idea centered with neighboring cards on both sides. Wrapping
 changes the viewed card only; selecting an idea still requires an explicit action.
+
+The atmospheric artwork is now a single full-window background for each restored
+stage. Intention, Imagination, Ideas and Blueprint place their real controls and
+readable glass content directly on that environment, without a second framed
+landscape inside it. The fixed sidebar sits at the viewport edge with space reserved
+for page content at desktop and compact window sizes.

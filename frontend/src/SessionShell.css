@@ -12,14 +12,17 @@
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(180deg, #0d0b1bd6, #0d0b1bf3 72%), url('/art/exploration-world.webp') center / cover;
+  background: linear-gradient(180deg, #0d0b1b45, #0d0b1b83 76%, #0d0b1bdd), url('/art/exploration-world.webp') center / cover;
   pointer-events: none;
 }
+.session-shell.session-stage-intention::before {
+  background-image: linear-gradient(180deg, #0d0b1b45, #0d0b1ba6), url('/art/entry-world.webp');
+}
 .session-shell.session-stage-ideas::before {
-  background-image: linear-gradient(180deg, #0d0b1bdb, #0d0b1bf3 72%), url('/art/ideas-world.webp');
+  background-image: linear-gradient(180deg, #0d0b1b45, #0d0b1b83 76%, #0d0b1bdd), url('/art/ideas-world.webp');
 }
 .session-shell.session-stage-blueprint::before {
-  background-image: linear-gradient(180deg, #0d0b1bdb, #0d0b1bf3 72%), url('/art/blueprint-world.webp');
+  background-image: linear-gradient(180deg, #0d0b1b45, #0d0b1b83 76%, #0d0b1bdd), url('/art/blueprint-world.webp');
 }
 .session-stage-blueprint .session-header {
   padding: 0 0 10px;
@@ -60,7 +63,7 @@
 .session-shell > .cinematic-nav {
   position: fixed;
   top: 26px;
-  left: max(18px, calc((100vw - 1600px) / 2 + 18px));
+  left: 18px;
   max-height: calc(100svh - 52px);
   overflow-y: auto;
 }
@@ -96,8 +99,23 @@
   padding: 14px 26px 30px;
 }
 .session-stage-imagination .cinematic-exploration.with-context { max-width: none; }
+.session-stage-imagination .exploration-atmosphere { display: none; }
 .session-stage-ideas .ideas-heading { margin: 0 0 12px; padding: 8px 12px; }
-.session-stage-ideas .idea-carousel { min-height: 620px; height: calc(100svh - 190px); max-height: 820px; }
+.session-stage-ideas .idea-carousel {
+  min-height: 620px;
+  height: calc(100svh - 190px);
+  max-height: 820px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.session-stage-blueprint .bp-materialization {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
 .session-shell .session-header .restore summary {
   padding: 7px 14px;
   border: 1px solid #b69af577;
@@ -171,9 +189,9 @@
   margin: 24px 0;
   padding: 32px;
   overflow: hidden;
-  border: 1px solid #b69af577;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #0d0b1b30, #0d0b1b77), url('/art/entry-world.webp') center / cover;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 .session-intention-capsule { height: 420px; max-width: 330px; width: 100%; justify-self: center; }
 .session-intention-content {
