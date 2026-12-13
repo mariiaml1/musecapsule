@@ -3,9 +3,10 @@
   isolation: isolate;
   max-width: 1600px;
   min-height: 100svh;
-  padding: 30px 38px 72px 132px;
+  padding: 24px 32px 72px 160px;
   color: var(--muse-text);
 }
+.app-shell.session-shell { max-width: none; width: 100%; }
 .session-shell::before {
   content: '';
   position: fixed;
@@ -27,23 +28,23 @@
   box-shadow: none;
   backdrop-filter: none;
 }
-.session-shell .goal-summary-compact {
+.session-shell .goal-summary.goal-summary-compact {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding: 0 14px;
   background: #302442c9;
 }
-.session-shell .goal-summary-compact summary {
+.session-shell .goal-summary.goal-summary-compact summary {
   display: flex;
   align-items: center;
   gap: 10px;
   max-width: 100%;
   cursor: pointer;
 }
-.session-shell .goal-summary-compact summary span { flex: 0 0 auto; color: var(--muse-light); font-size: 12px; }
-.session-shell .goal-summary-compact summary strong {
+.session-shell .goal-summary.goal-summary-compact summary span { flex: 0 0 auto; color: var(--muse-light); font-size: 12px; }
+.session-shell .goal-summary.goal-summary-compact summary strong {
   display: block;
   min-width: 0;
   max-width: 540px;
@@ -55,11 +56,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.session-shell .goal-summary-compact[open] { padding-bottom: 10px; }
+.session-shell .goal-summary.goal-summary-compact[open] { padding-bottom: 10px; }
 .session-shell > .cinematic-nav {
   position: fixed;
   top: 26px;
-  left: max(20px, calc((100vw - 1600px) / 2 + 20px));
+  left: max(18px, calc((100vw - 1600px) / 2 + 18px));
   max-height: calc(100svh - 52px);
   overflow-y: auto;
 }
@@ -75,6 +76,33 @@
   background: linear-gradient(110deg, #302442d9, #18132ddc);
   box-shadow: inset 0 1px 15px #ffe4af13, 0 12px 30px #0d0b1b77;
   backdrop-filter: blur(14px);
+}
+.session-shell .session-header {
+  min-height: 42px;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.session-shell .session-brand .eyebrow,
+.session-shell .session-brand p,
+.session-shell .session-stage-label { display: none; }
+.session-shell .session-brand h1 { margin: 0; font-size: 23px; }
+.session-stage-imagination .cinematic-exploration {
+  max-width: none;
+  min-height: calc(100svh - 150px);
+  padding: 14px 26px 30px;
+}
+.session-stage-imagination .cinematic-exploration.with-context { max-width: none; }
+.session-stage-ideas .ideas-heading { margin: 0 0 12px; padding: 8px 12px; }
+.session-stage-ideas .idea-carousel { min-height: 620px; height: calc(100svh - 190px); max-height: 820px; }
+.session-shell .session-header .restore summary {
+  padding: 7px 14px;
+  border: 1px solid #b69af577;
+  border-radius: 20px;
+  background: #18132dd9;
 }
 .session-brand h1 {
   margin: 4px 0;
@@ -171,7 +199,7 @@
   outline-offset: 3px;
 }
 @media (max-width: 900px) {
-  .session-shell { padding: 24px 20px 70px 108px; }
+  .session-shell { padding: 20px 20px 70px 112px; }
   .session-shell > .cinematic-nav { width: 72px; left: 16px; }
   .session-shell > .cinematic-nav button { min-height: 64px; padding: 14px; }
   .session-header { align-items: flex-start; }
@@ -199,6 +227,8 @@
   .session-shell .session-intention { display: flex; flex-direction: column; padding: 18px; }
   .session-intention-capsule { height: 260px; max-width: 220px; }
   .session-intention-content { width: 100%; padding: 22px; }
+  .session-stage-imagination .cinematic-exploration { padding: 12px; }
+  .session-stage-ideas .idea-carousel { height: 560px; min-height: 560px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .session-shell *, .session-shell *::before, .session-shell *::after { animation: none !important; transition: none !important; }

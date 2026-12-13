@@ -258,3 +258,13 @@ compact real-data summary with the existing generation action. Long blueprint te
 research citations and historical provenance remain readable below. The session goal
 is available via a compact disclosure. Frontend build, 30 Node tests, 41 UI tests and
 lint passed. The revised composition still needs a live screenshot comparison.
+
+## Cinematic UI redesign — session-layout correction (2026-12-13)
+
+Screenshots of restored Imagination and Ideas showed that the former full-width
+session header and goal banner consumed much of the scene and the fixed navigation
+overlapped content. Restored stages now use compact header/goal disclosures and a
+dedicated navigation gutter. The Imagination scene receives more viewport space.
+The Ideas carousel wraps visually and by arrow navigation, centering the current
+idea at list boundaries without changing the persisted selection. Frontend build,
+30 Node tests, 41 UI tests and lint passed. Revised screenshots remain to be checked.

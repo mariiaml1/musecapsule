@@ -7,10 +7,14 @@ import { foundationLabels, getIdeaFoundation } from "./idea-versions";
 export function IdeaCarousel({ session, viewedId, onView }: { session: Session; viewedId: string; onView: (id: string) => void }) {
   const ideas = session.ideas;
   const index = Math.max(0, ideas.findIndex((idea) => idea.id === viewedId));
+  const radius = Math.min(2, Math.floor((ideas.length - 1) / 2));
+  const visible = Array.from({ length: radius * 2 + 1 }, (_, position) => {
+    const offset = position - radius;
+    return { idea: ideas[(index + offset + ideas.length) % ideas.length], offset };
+  });
   return <section className="idea-carousel" aria-label="Idea discovery carousel">
     <p className="idea-carousel-progress">Viewing {index + 1} of {ideas.length} saved ideas · {session.selected_idea_id ? "Selection saved separately" : "No idea selected yet"}</p>
-    <div className="idea-carousel-cards">{ideas.map((idea, position) => ({ idea, offset: position - index }))
-      .filter(({ offset }) => Math.abs(offset) <= 2).map(({ idea, offset }) => {
+    <div className="idea-carousel-cards">{visible.map(({ idea, offset }) => {
         const selected = idea.id === session.selected_idea_id;
         const labels = idea.image_ids.map((id) => session.images.find((image) => image.id === id)?.label ?? "Image unavailable");
         return <button type="button" key={idea.id} className={`cinematic-idea-card ${offset === 0 ? "is-current" : ""} ${selected ? "is-chosen" : ""}`}
@@ -24,8 +28,8 @@ export function IdeaCarousel({ session, viewedId, onView }: { session: Session; 
           <span className="cinematic-card-action">{offset === 0 ? "Exploring this idea" : "Explore idea"}</span>
         </button>;
       })}</div>
-    <button type="button" className="idea-carousel-arrow previous" aria-label="Previous idea" disabled={index === 0} onClick={() => onView(ideas[index - 1].id)}>‹</button>
-    <button type="button" className="idea-carousel-arrow next" aria-label="Next idea" disabled={index === ideas.length - 1} onClick={() => onView(ideas[index + 1].id)}>›</button>
+    <button type="button" className="idea-carousel-arrow previous" aria-label="Previous idea" disabled={ideas.length < 2} onClick={() => onView(ideas[(index - 1 + ideas.length) % ideas.length].id)}>‹</button>
+    <button type="button" className="idea-carousel-arrow next" aria-label="Next idea" disabled={ideas.length < 2} onClick={() => onView(ideas[(index + 1) % ideas.length].id)}>›</button>
     <div className="idea-carousel-capsule"><MuseCapsule /></div>
     <p className="idea-carousel-note">Ideas are AI proposals. Choose a version below when you’re ready.</p>
   </section>;

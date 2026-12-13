@@ -236,3 +236,9 @@ header across Intention, Imagination, Ideas, and Blueprint. The session goal,
 constraints, ID and revision remain accessible; switching stages is view-only
 and does not call an agent. The saved-session Intention page reuses the capsule
 artwork around the persisted goal. The entry screen retains its separate form.
+
+The restored-session header and goal disclosure are compact so the scenic stages
+start near the top of the window. The navigation rail has a dedicated gutter and
+does not cover stage content. Idea browsing wraps at either end of the saved list,
+keeping the current idea centered with neighboring cards on both sides. Wrapping
+changes the viewed card only; selecting an idea still requires an explicit action.

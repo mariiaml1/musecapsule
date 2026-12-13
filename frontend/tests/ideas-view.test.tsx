@@ -99,5 +99,8 @@ it("keeps an arbitrary number of saved ideas reachable by carousel arrows", () =
   const carousel = screen.getByRole("region", { name: "Idea discovery carousel" });
   for (let step = 0; step < 4; step++) fireEvent.click(within(carousel).getByRole("button", { name: "Next idea" }));
   expect(within(carousel).getByRole("button", { name: "View idea Fifth Direction" }).getAttribute("aria-current")).toBe("true");
-  expect(within(carousel).getByRole("button", { name: "Next idea" }).hasAttribute("disabled")).toBe(true);
+  expect(within(carousel).getByRole("button", { name: "View idea Question Window" })).toBeTruthy();
+  fireEvent.click(within(carousel).getByRole("button", { name: "Next idea" }));
+  expect(within(carousel).getByRole("button", { name: "View idea Question Window" }).getAttribute("aria-current")).toBe("true");
+  expect(screen.getByText("Selected for blueprint:").textContent).toContain("Question Window");
 });
