@@ -55,10 +55,8 @@
   display: grid;
   gap: 18px;
   align-content: center;
-  max-height: 390px;
   min-width: 0;
   padding: 28px clamp(20px, 3vw, 38px);
-  overflow: auto;
   border: 1px solid #ffc46b99;
   border-radius: 26px;
   background: linear-gradient(130deg, #302442e8, #18132df0);
@@ -396,7 +394,7 @@
   .bp-materialization { display: block; min-height: 0; padding: 24px 16px; }
   .bp-capsule-stage { height: 220px; width: 180px; margin: 0 auto -10px; }
   .bp-connection { display: none; }
-  .bp-hero { max-height: none; padding: 25px 18px; }
+  .bp-hero { padding: 25px 18px; }
   .bp-hero-actions {
     width: 100%;
   }

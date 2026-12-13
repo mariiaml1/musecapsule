@@ -31,46 +31,50 @@ export function BlueprintView({
   const references = brief?.references ?? [];
   return (
     <section className="blueprint-workspace" aria-label="Blueprint workspace">
-      <div className="bp-materialization" role="region" aria-label="From imagination to engineering">
+      <div
+        className="bp-materialization"
+        role="region"
+        aria-label="From imagination to engineering"
+      >
         <div className="bp-capsule-stage" aria-hidden="true">
           <MuseCapsule />
         </div>
         <div className="bp-connection" aria-hidden="true" />
-      <header className="bp-hero">
-        <div>
-          <span className="eyebrow">FROM IDEA TO IMPLEMENTATION</span>
-          <h2>Engineering Blueprint</h2>
-          <h3>{selectedIdea?.title ?? "Give your idea a plan."}</h3>
-          <p className="bp-summary">
-            {brief?.idea_summary ??
-              selectedIdea?.description ??
-              "Choose an idea to develop into an engineering plan."}
-          </p>
-          {brief && (
-            <div className="bp-badges">
-              <span>AI-proposed plan</span>
-              <span>{brief.features.length} MVP features</span>
-              <span>
-                {brief.suggested_architecture.length} architecture components
-              </span>
-            </div>
-          )}
-        </div>
-        <div className="bp-hero-actions">
-          {selectedIdea ? (
-            <button onClick={onBuild} disabled={loading || foundationBlocked}>
-              {brief ? "Generate another blueprint" : "Build my idea ✦"}
-            </button>
-          ) : (
-            <button onClick={onIdeas}>Explore ideas</button>
-          )}
-          {brief && (
-            <p className="muted">
-              A new generation keeps your saved blueprints.
+        <header className="bp-hero">
+          <div>
+            <span className="eyebrow">FROM IDEA TO IMPLEMENTATION</span>
+            <h2>Engineering Blueprint</h2>
+            <h3>{selectedIdea?.title ?? "Give your idea a plan."}</h3>
+            <p className="bp-summary">
+              {brief?.idea_summary ??
+                selectedIdea?.description ??
+                "Choose an idea to develop into an engineering plan."}
             </p>
-          )}
-        </div>
-      </header>
+            {brief && (
+              <div className="bp-badges">
+                <span>AI-proposed plan</span>
+                <span>{brief.features.length} MVP features</span>
+                <span>
+                  {brief.suggested_architecture.length} architecture components
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="bp-hero-actions">
+            {selectedIdea ? (
+              <button onClick={onBuild} disabled={loading || foundationBlocked}>
+                {brief ? "Generate another blueprint" : "Build my idea ✦"}
+              </button>
+            ) : (
+              <button onClick={onIdeas}>Explore ideas</button>
+            )}
+            {brief && (
+              <p className="muted">
+                A new generation keeps your saved blueprints.
+              </p>
+            )}
+          </div>
+        </header>
       </div>
       {foundationBlocked && (
         <div
