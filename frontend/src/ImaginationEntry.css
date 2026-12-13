@@ -1,0 +1,53 @@
+.cinematic-entry { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; color: var(--muse-text); background: var(--muse-midnight); font-family: Inter, system-ui, sans-serif; }
+.cinematic-entry * { box-sizing: border-box; }
+.entry-heading { position: relative; z-index: 2; text-align: center; padding: 28px 210px 0; pointer-events: none; }
+.entry-brand { margin: 0 0 8px; font-size: 18px; letter-spacing: .08em; font-weight: 500; }
+.entry-brand span { color: var(--muse-gold); font-size: 10px; vertical-align: super; }
+.entry-heading h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 3vw, 44px); line-height: 1.12; letter-spacing: -.025em; font-weight: 400; margin: 0; text-shadow: 0 2px 20px #0d0b1b; }
+.entry-heading h1 br { display: none; }
+.entry-heading > p:last-child { font-size: 16px; color: #e0d5ed; margin: 12px 0 0; text-shadow: 0 2px 8px #0d0b1b; }
+.entry-skip { position: fixed; left: 120px; top: -80px; background: var(--muse-midnight); color: var(--muse-light); padding: 12px; pointer-events: auto; }
+.entry-skip:focus { top: 12px; }
+.entry-restore { position: absolute; top: 25px; right: 26px; z-index: 8; width: 210px; }
+.entry-restore details { background: #18132dbd; border: 1px solid #b69af54d; border-radius: 18px; padding: 12px 16px; backdrop-filter: blur(14px); }
+.entry-restore summary { color: #e1d3f6; font-size: 14px; cursor: pointer; }
+.entry-restore label { font-size: 14px; margin-top: 14px; }
+.entry-restore input { width: 100%; min-width: 0; }
+.entry-restore button { font-size: 14px; margin-top: 12px; }
+.entry-composition { position: relative; z-index: 1; min-height: 650px; height: calc(100svh - 165px); max-height: 1000px; margin: 0 6% 0 12%; }
+.entry-capsule { position: absolute; width: 39%; height: 85%; top: -1%; left: 29%; pointer-events: none; }
+.entry-field { position: absolute; width: 31%; top: 42%; border-radius: 32px; border: 1px solid #ccabedb0; background: linear-gradient(115deg, #382941d9, #1d192bd6 70%, #5a4052a6); box-shadow: inset 0 1px 3px #e9ccff91, inset 0 -1px 8px #ffc46b2e, 0 12px 35px #0d0b1b50; backdrop-filter: blur(12px); padding: 20px 22px 14px; }
+.entry-narrative { left: 0; }
+.entry-goal { right: 0; }
+.entry-field label { display: flex; gap: 12px; align-items: center; color: var(--muse-light); margin: 0 0 12px; font-size: 15px; font-weight: 500; }
+.entry-field label svg { width: 31px; height: 31px; flex-shrink: 0; filter: drop-shadow(0 0 6px #ffc46b70); }
+.entry-field label small { display: block; font-size: 13px; font-weight: 400; color: #c9bdd9; margin-top: 5px; }
+.entry-field textarea { display: block; width: 100%; min-height: 72px; max-height: 180px; resize: vertical; background: #0d0b1b40; color: var(--muse-text); border: 1px solid #b69af52d; border-radius: 14px; font: inherit; font-size: 16px; line-height: 1.6; padding: 10px 12px; }
+.entry-field textarea::placeholder { color: #c7b9d1; opacity: .85; }
+.entry-field-hint { display: block; color: #c7b9d1; font-size: 13px; margin: 8px 4px 0; }
+.entry-actions { position: absolute; left: 31%; width: 35%; top: 83%; text-align: center; }
+.entry-actions .glow-button { width: 100%; }
+.entry-actions .glow-button span { margin-left: 15px; color: #ffe4af; }
+.entry-constraints { margin: 18px auto 0; color: #d8cce8; font-size: 14px; }
+.entry-constraints summary { cursor: pointer; width: fit-content; margin: auto; }
+.entry-constraints summary span { color: #b8aecf; }
+.entry-constraints[open] { border-radius: 18px; background: #18132df5; border: 1px solid #b69af566; padding: 16px; position: relative; z-index: 10; }
+.entry-constraints label { text-align: left; font-size: 14px; margin-top: 12px; }
+.entry-constraints textarea { width: 100%; }
+.entry-actions:has(.entry-constraints[open]) { padding-bottom: 35px; }
+.entry-error { padding: 10px; border-radius: 12px; background: #281723ee; color: #ffc5c9; font-size: 14px; }
+.entry-footer { position: relative; z-index: 1; text-align: center; font-size: 9px; letter-spacing: .28em; color: #cbb9db; padding: 10px 0 16px 6%; }
+.entry-footer span { color: var(--muse-gold); margin: 0 15px; }
+@media (min-width: 1700px) { .entry-composition { max-width: 1500px; margin-left: auto; margin-right: auto; } }
+@media (max-width: 1100px) {
+ .entry-heading { padding: 35px 150px 0; }.entry-heading h1 { font-size: 32px; }.entry-heading h1 br { display: block; }
+ .entry-restore { top: 18px; right: 16px; width: 160px; }.entry-restore summary { font-size: 13px; }
+ .entry-composition { margin-left: 115px; margin-right: 25px; min-height: 630px; }.entry-field { width: 33%; padding: 15px; }.entry-field label { font-size: 14px; gap: 8px; }.entry-field label small { font-size: 12px; }.entry-field textarea { font-size: 15px; }.entry-actions { left: 28%; width: 40%; }
+ .cinematic-nav { left: 18px; width: 70px; }.cinematic-nav button { padding: 15px; }
+}
+@media (max-width: 760px) {
+ .cinematic-entry { overflow: clip; }.cinematic-background { position: fixed; }.entry-heading { padding: 112px 22px 0; }.entry-heading h1 { font-size: 32px; }.entry-heading > p:last-child { max-width: 280px; margin: 12px auto; }
+ .cinematic-nav { top: 16px; left: 14px; width: auto; display: flex; gap: 2px; padding: 4px; border-radius: 24px; }.nav-emblem { display: none; }.cinematic-nav button { min-height: 42px; width: 42px; padding: 10px; border-radius: 18px; }.cinematic-nav svg { width: 22px; height: 22px; }.cinematic-nav button span { display: none; }
+ .entry-restore { top: 20px; right: 12px; width: 135px; }.entry-restore details { padding: 10px; }.entry-restore summary { font-size: 13px; }
+ .entry-composition { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; margin: 0 auto; padding: 0 22px 24px; max-width: 500px; gap: 18px; }.entry-capsule { position: relative; width: 100%; height: 310px; top: auto; left: auto; margin: -15px 0 -18px; }.entry-field { position: relative; top: auto; left: auto; right: auto; width: 100%; border-radius: 24px; padding: 18px; }.entry-field label { font-size: 15px; }.entry-field label small { font-size: 13px; }.entry-field textarea { font-size: 16px; }.entry-actions { position: relative; top: auto; left: auto; width: 100%; margin-top: 10px; }.entry-footer { padding-left: 0; }.entry-skip { left: 15px; }
+}

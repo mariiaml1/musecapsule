@@ -300,20 +300,20 @@ describe("creative journey", () => {
         .hasAttribute("disabled"),
     ).toBe(true);
 
-    fireEvent.change(screen.getByLabelText("Your goal"), {
+    fireEvent.change(screen.getByLabelText(/What would you like to create/), {
       target: { value: "Build a creative tool" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Begin exploration/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Begin your journey/ }));
 
     await screen.findByRole("heading", { name: "Imagination", exact: true });
 
-    expect(screen.queryByLabelText("Your goal")).toBeNull();
+    expect(screen.queryByLabelText(/What would you like to create/)).toBeNull();
 
     navigate("Intention");
 
     expect(
-      screen.queryByRole("button", { name: /Begin exploration/ }),
+      screen.queryByRole("button", { name: /Begin your journey/ }),
     ).toBeNull();
 
     expect(api.createSession).toHaveBeenCalledTimes(1);

@@ -178,3 +178,16 @@ This screenshot uses synthetic sample data with a mocked API.
   server confirms completion and the session is reloaded.
 - Future reference material can be presented separately in Discoveries; retrieval,
   document upload, and invented image thumbnails are not implemented here.
+
+## Cinematic entry (first redesign stage)
+
+The new entry uses separate optimized WebP environment and transparent capsule artwork in
+`public/art/`, plus real HTML controls. Enter a goal and optionally a first imagined scene;
+submitting creates one session and then explores that scene through the existing SSE
+endpoint. Constraints remain optional. If the first stream fails, the created session and
+unsent scene remain available for retry from Imagination. Session restore remains available
+from the entry screen. No live model call is needed to preview the artwork.
+
+The remaining Imagination, Ideas, and Blueprint stages retain their current layouts while
+the cinematic redesign advances page by page. Decorative capsule artwork is independent
+of extracted image fragments; it does not represent generated user content.

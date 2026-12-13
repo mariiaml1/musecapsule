@@ -201,3 +201,15 @@ Default database: data/musecapsule.db; never commit local databases or credentia
 External DevKit pin: 0a36fefeb913055c8c7a1a29b63d82b96b2e841a.
 This SHA belongs to the DevKit, not MuseCapsule. Live calls consume account allowance.
 Follow README.md for its setup; tests require no live ChatGPT authorization.
+
+## Cinematic UI redesign — entry checkpoint (2026-12-13)
+
+A distinct cinematic Intention/entry screen now layers an atmospheric WebP background,
+transparent glass-capsule artwork, native narrative and goal inputs, and journey navigation.
+It retains optional constraints and session restore. The first scene, when present, streams
+once after session creation; interrupted exploration preserves the created session and draft.
+Entry tests cover first-scene success, interruption, creation failure and duplicate submit.
+Existing Imagination, Ideas and Blueprint screens are unchanged at this checkpoint.
+Further stages still need their own artwork, state-driven visuals, browser comparisons and
+accessibility review. The first desktop browser render was inspected; compact viewport and
+the final post-adjustment browser render have not yet been confirmed.
